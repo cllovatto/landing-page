@@ -45,11 +45,11 @@ jobs:
           fc-cache -f
           fc-list | grep -qi "inter" || { echo "Inter did not install"; exit 1; }
 
-      # Ubuntu 24.04 blocks the unprivileged user namespaces Chrome's sandbox uses
-      - name: Allow Chrome sandbox
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-
+      # Ubuntu 24.04 blocks the user namespaces Chrome's sandbox needs. Chrome only
+      # renders this repo's own cv.html here, so running it unsandboxed is fine.
       - name: Build content.js and PDFs
+        env:
+          CHROME_FLAGS: --no-sandbox
         run: |
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
           test -n "$CHROME" || { echo "Chrome is not installed on this runner"; exit 1; }

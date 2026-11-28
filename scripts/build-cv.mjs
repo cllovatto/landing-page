@@ -35,13 +35,28 @@ if (!chromePath) {
 }
 
 const profile = mkdtempSync(join(tmpdir(), "build-cv-"));
-const chrome = spawn(chromePath, ["--headless=new", "--disable-gpu", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
+// CHROME_FLAGS adds switches, e.g. "--no-sandbox" on CI runners that block Chrome's sandbox
+const extraFlags = (process.env.CHROME_FLAGS || "").split(/\s+/).filter(Boolean);
+const chrome = spawn(
+  chromePath,
+  ["--headless=new", "--disable-gpu", "--remote-debugging-port=0", `--user-data-dir=${profile}`, ...extraFlags, "about:blank"],
+  { stdio: ["ignore", "ignore", "pipe"] }
+);
+let chromeLog = "";
+let chromeExit = null;
+chrome.stderr.on("data", (d) => (chromeLog = (chromeLog + d).slice(-4000)));
+chrome.on("exit", (code, signal) => (chromeExit = signal || code));
+chrome.on("error", (err) => (chromeExit = err.message));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 try {
   let port;
-  for (let i = 0; i < 100 && !port; i++) {
+  for (let i = 0; i < 150 && !port && chromeExit === null; i++) {
     try { port = readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n")[0]; } catch { await sleep(100); }
+  }
+  if (!port) {
+    const why = chromeExit !== null ? `Chrome exited (${chromeExit})` : "Chrome did not open a debugging port in 15s";
+    throw new Error(`${why}. Chrome's output:\n${chromeLog.trim() || "(none)"}`);
   }
   const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
   const ws = new WebSocket(page.webSocketDebuggerUrl);
