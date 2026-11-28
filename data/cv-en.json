@@ -1,0 +1,143 @@
+{
+  "header": {
+    "name": "Clayton Lovatto",
+    "lines": [
+      "Job title: Senior DevOps Engineer",
+      "Location: Campinas/SP, Brazil | Work Preference: Remote / Hybrid",
+      "Languages: English (C1/C2 level), Portuguese (Native)"
+    ],
+    "links": [
+      [
+        "LinkedIn",
+        "https://www.linkedin.com/in/clayton-lovatto-a5379511"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Professional Summary",
+      "items": [
+        {
+          "type": "text",
+          "text": "Senior DevOps Engineer with 25+ years in software engineering, the last 7+ in DevOps. Builds and runs the CI/CD, Kubernetes, cloud and security foundations of 15+ intranet web products for a large multinational client, focused on high availability, zero-downtime releases, disaster recovery, observability and security. A telecom-support and QA background brings a troubleshooting-first, test-driven mindset. Delivers applications end to end and leverages AI coding agents. Infrastructure chapter lead for a team of 5 engineers."
+        }
+      ]
+    },
+    {
+      "title": "Technical Skills",
+      "items": [
+        {
+          "type": "bullet",
+          "text": "**Programming Languages:** Bash, Python"
+        },
+        {
+          "type": "bullet",
+          "text": "**Frameworks & Libraries:** Lit Web Components, React/Vite builds, Cypress, Playwright, Selenium, bun:test, Vitest, HappyDOM, Postman"
+        },
+        {
+          "type": "bullet",
+          "text": "**Cloud & DevOps:** Kubernetes (HA multi-cluster, Rancher, Longhorn, Kustomize overlays, RBAC, quotas, priority classes), Docker (multi-stage, multi-arch, non-root), Docker Compose, AWS (EC2, EKS, ECS, ECR, S3, Lambda, CloudWatch, KMS, Parameter Store), Terraform, Ansible, GitLab CI, Jenkins, ArgoCD, SonarQube, Artifactory"
+        },
+        {
+          "type": "bullet",
+          "text": "**Reliability & Observability:** Splunk, Grafana alerting, ELK/Filebeat, structured logging, health/readiness/liveness/startup probes, rolling upgrades, heap profiling, incident response, postmortems/RCA"
+        },
+        {
+          "type": "bullet",
+          "text": "**Data:** PostgreSQL, MySQL/InnoDB, MongoDB (replica sets), Redis, CockroachDB, graph databases; schema migrations with rollback, backup/restore and DR automation"
+        },
+        {
+          "type": "bullet",
+          "text": "**Security & Networking:** TLS/mTLS and certificate automation, workload identity, OIDC/OAuth 2.0, SSO proxies, nginx, ingress controllers, DNS, edge proxies/WAF, CSP and security headers, secrets vaults, SAST/SCA scanning, CVE and supply-chain remediation, container hardening"
+        },
+        {
+          "type": "bullet",
+          "text": "**AI & Agentic Tooling:** Claude Code (skills, plugins, hooks, subagents) for infrastructure, troubleshooting, CVE sweeps, PR reviews and app development; MCP servers (issue tracker, CI/CD, logs, browser); context engineering with human-in-the-loop; authored the team's Claude Code plugin (open-pr, review-pr, validate-pr) and Roo Code modes; LLM release notes; AI text-to-speech"
+        },
+        {
+          "type": "bullet",
+          "text": "**Practices:** SRE, CI/CD, Infrastructure as Code, testing pyramid, code review, Agile/Kanban, runbooks and technical documentation, mentoring"
+        }
+      ]
+    },
+    {
+      "title": "Professional Experience",
+      "items": [
+        {
+          "type": "job",
+          "company": "Venturus",
+          "title": "Senior DevOps Engineer",
+          "dates": "01/2025 – Present",
+          "intro": "Infrastructure chapter lead for 15+ intranet web products (60+ repositories) of a large multinational client.",
+          "bullets": [
+            "**Reliability & performance:** elimination of recurring production errors and memory crashes; right-sizing resources from real usage.",
+            "**Resilience & DR:** maintenance mode, edge protection, fallbacks and outage drills across environments.",
+            "**Security:** continuous vulnerability remediation, automated SAST/SCA scanning, certificate rotation and hardened service authentication.",
+            "**Release engineering:** standardized CI/CD pipeline composition, release tooling and end-to-end testing.",
+            "**Internal tooling:** design and build of a scorecard web app, from prototype to production."
+          ]
+        },
+        {
+          "type": "job",
+          "company": "Venturus",
+          "title": "DevOps Engineer",
+          "dates": "01/2019 – 12/2024",
+          "intro": "CI/CD and infrastructure modernization for a growing portfolio of client products; later infrastructure chapter lead.",
+          "bullets": [
+            "**Modernization:** migration of manually deployed monoliths to microservices on highly available Kubernetes, with multi-environment CI/CD and automated testing.",
+            "**High availability:** design and operation of HA Kubernetes clusters, zero-downtime upgrades and database replication.",
+            "**Troubleshooting:** root-cause analysis of health-check, memory, backup-restore and networking issues across services and clusters.",
+            "**Platform migrations:** migration of applications to managed Kubernetes and AWS, with CI/CD, UAT and production environments built from scratch.",
+            "**Database & DR safety:** transactional schema migrations, automated rollback and disaster-recovery design.",
+            "**AWS & hardening:** infrastructure as code on AWS, centralized logging, container security hardening, certificate renewals and operational runbooks."
+          ]
+        },
+        {
+          "type": "job",
+          "company": "Venturus",
+          "title": "Senior QA Lead",
+          "dates": "03/2013 – 01/2019",
+          "intro": "Led QA teams of up to 3 analysts on web-based Java applications, moving from manual to automated acceptance tests (Selenium, Cypress); took ownership of project infrastructure and environments."
+        },
+        {
+          "type": "job",
+          "company": "Avaya",
+          "title": "Senior Support Analyst",
+          "dates": "01/2012 – 03/2013",
+          "intro": "Follow-the-sun support for conferencing and contact-center solutions: emergency mitigation, all-hands-on-deck war rooms, remote troubleshooting, profiling, postmortems and RCAs."
+        },
+        {
+          "type": "job",
+          "company": "Venturus",
+          "title": "Senior Telecommunications Engineer (Design Maintenance)",
+          "dates": "01/2005 – 01/2012",
+          "intro": "3rd-line support for Ericsson AXE exchange software (fault analysis, fixes, verification); team leader and routing-subsystem specialist."
+        },
+        {
+          "type": "job",
+          "company": "Ericsson",
+          "title": "Telecommunications Engineer (Software Development / Design Maintenance)",
+          "dates": "03/2000 – 12/2004",
+          "intro": "Developed network-element management features for AXE 10 exchanges (PLEX, UNIX AIX), then 3rd-line maintenance in billing."
+        }
+      ]
+    },
+    {
+      "title": "Education",
+      "items": [
+        {
+          "type": "text",
+          "text": "Bachelor's Degree in Electrical Engineering – Universidade Estadual Paulista (UNESP) – 1999"
+        },
+        {
+          "type": "text",
+          "text": "Specialization in Network and Systems Administration – Universidade Estadual de Campinas (UNICAMP) – 2004"
+        },
+        {
+          "type": "text",
+          "text": "Specialization in Software Engineering – Universidade Estadual de Campinas (UNICAMP) – 2002"
+        }
+      ]
+    }
+  ]
+}

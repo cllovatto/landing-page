@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Clayton Lovatto — Senior DevOps Engineer</title>
+  <meta name="description" content="Senior DevOps Engineer with 25+ years in software engineering: Kubernetes, CI/CD, cloud, security and reliability for enterprise web products." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9f9f7" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0d" />
+  <meta property="og:title" content="Clayton Lovatto — Senior DevOps Engineer" />
+  <meta property="og:description" content="Kubernetes, CI/CD, cloud, security and reliability for enterprise web products." />
+  <meta property="og:type" content="profile" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Before first paint: a saved (or ?theme=) choice, so a returning dark-mode
+       visitor never sees a flash of the system theme. -->
+  <script>
+    try {
+      var t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="nav" aria-label="Sections" id="nav"></nav>
+      <!-- After the PRS toggles: one round button per setting, every state drawn
+           at once and cross-faded, so a press turns one into the other. -->
+      <div class="toggles">
+        <button type="button" class="toggle" id="locale-toggle" aria-label="Switch to Portuguese (Brazil)" title="Switch to Portuguese (Brazil)">
+          <span class="locale-icon">
+            <span class="locale-code is-shown" data-lang="en" lang="en">EN</span>
+            <span class="locale-code" data-lang="pt" lang="pt-BR" aria-hidden="true">PT</span>
+          </span>
+        </button>
+        <button type="button" class="toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-icon">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.4v2.5M12 19.1v2.5M2.4 12h2.5M19.1 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2 17 7M7 17l-1.8 1.8" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <div class="container noscript">
+        <h1>Clayton Lovatto</h1>
+        <p>Senior DevOps Engineer — Campinas/SP, Brazil.</p>
+        <p><a href="assets/cv/Clayton-Lovatto-Resume.pdf">Download resume (PDF, English)</a> ·
+           <a href="assets/cv/Clayton-Lovatto-CV.pdf">Baixar CV (PDF, Português)</a> ·
+           <a href="https://www.linkedin.com/in/clayton-lovatto-a5379511">LinkedIn</a></p>
+      </div>
+    </noscript>
+    <div id="app"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner" id="footer"></div>
+  </footer>
+
+  <!-- Floating "back to top": shown as soon as the page leaves the top -->
+  <a class="to-top" id="to-top" href="#top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg>
+  </a>
+
+  <script src="config.js"></script>
+  <script src="content.js"></script>
+  <script src="skills.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

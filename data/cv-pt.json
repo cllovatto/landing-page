@@ -1,0 +1,144 @@
+{
+  "header": {
+    "name": "Clayton Lovatto",
+    "lines": [
+      "Cargo: Engenheiro DevOps Sênior",
+      "Localização: Campinas/SP, Brasil | Disponibilidade: Remoto / Híbrido",
+      "Idiomas: Inglês (nível C1/C2), Português (nativo)"
+    ],
+    "links": [
+      [
+        "LinkedIn",
+        "https://www.linkedin.com/in/clayton-lovatto-a5379511"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "title": "Resumo Profissional",
+      "items": [
+        {
+          "type": "text",
+          "text": "Engenheiro DevOps Sênior com mais de 25 anos em engenharia de software, sendo os últimos 7+ em DevOps. Constrói e opera as bases de CI/CD, Kubernetes, cloud e segurança de mais de 15 produtos web de intranet para um grande cliente multinacional, com foco em alta disponibilidade, releases sem downtime, recuperação de desastres, observabilidade e segurança. A experiência em suporte de telecom e QA traz uma mentalidade orientada a troubleshooting e testes. Entrega aplicações de ponta a ponta e potencializa o trabalho com agentes de IA. Líder do chapter de infraestrutura, com um time de 5 engenheiros."
+        }
+      ]
+    },
+    {
+      "title": "Principais Habilidades",
+      "items": [
+        {
+          "type": "bullet",
+          "text": "**Linguagens:** Bash, Python"
+        },
+        {
+          "type": "bullet",
+          "text": "**Frameworks e Bibliotecas:** Lit Web Components, builds React/Vite, Cypress, Playwright, Selenium, bun:test, Vitest, HappyDOM, Postman"
+        },
+        {
+          "type": "bullet",
+          "text": "**Cloud e DevOps:** Kubernetes (HA multi-cluster, Rancher, Longhorn, overlays Kustomize, RBAC, quotas, priority classes), Docker (multi-stage, multi-arch, non-root), Docker Compose, AWS (EC2, EKS, ECS, ECR, S3, Lambda, CloudWatch, KMS, Parameter Store), Terraform, Ansible, GitLab CI, Jenkins, ArgoCD, SonarQube, Artifactory"
+        },
+        {
+          "type": "bullet",
+          "text": "**Confiabilidade e Observabilidade:** Splunk, alertas no Grafana, ELK/Filebeat, logs estruturados, probes de health/readiness/liveness/startup, rolling upgrades, heap profiling, resposta a incidentes, postmortems/RCA"
+        },
+        {
+          "type": "bullet",
+          "text": "**Dados:** PostgreSQL, MySQL/InnoDB, MongoDB (replica sets), Redis, CockroachDB, bancos de grafos; migrações de schema com rollback, backup/restore e automação de DR"
+        },
+        {
+          "type": "bullet",
+          "text": "**Segurança e Redes:** TLS/mTLS e automação de certificados, workload identity, OIDC/OAuth 2.0, proxies de SSO, nginx, ingress controllers, DNS, edge proxies/WAF, CSP e security headers, cofres de segredos, varredura SAST/SCA, correção de CVEs e de ataques à cadeia de suprimentos, hardening de containers"
+        },
+        {
+          "type": "bullet",
+          "text": "**IA e Ferramentas Agênticas:** Claude Code (skills, plugins, hooks, subagents) para infraestrutura, troubleshooting, correção de CVEs em massa, revisão de PRs e desenvolvimento; servidores MCP (issue tracker, CI/CD, logs, navegador); context engineering com human-in-the-loop; autor do plugin de Claude Code do time (open-pr, review-pr, validate-pr) e de modos do Roo Code; release notes geradas por LLM; text-to-speech com IA"
+        },
+        {
+          "type": "bullet",
+          "text": "**Práticas:** SRE, CI/CD, Infraestrutura como Código, pirâmide de testes, code review, Agile/Kanban, runbooks e documentação técnica, mentoria"
+        }
+      ]
+    },
+    {
+      "title": "Experiência Profissional",
+      "items": [
+        {
+          "type": "job",
+          "company": "Venturus",
+          "title": "Engenheiro DevOps Sênior",
+          "dates": "01/2025 – Atual",
+          "intro": "Líder do chapter de infraestrutura para mais de 15 produtos web de intranet (60+ repositórios) de um grande cliente multinacional.",
+          "bullets": [
+            "**Confiabilidade e performance:** eliminação de erros recorrentes de produção e de crashes de memória; dimensionamento de recursos pelo uso real.",
+            "**Resiliência e DR:** modo de manutenção, proteção de borda, fallbacks e simulações de indisponibilidade entre ambientes.",
+            "**Segurança:** remediação contínua de vulnerabilidades, varredura SAST/SCA automatizada, rotação de certificados e autenticação de serviços reforçada.",
+            "**Engenharia de releases:** composição padronizada de pipelines de CI/CD, ferramentas de release e testes end-to-end.",
+            "**Ferramentas internas:** projeto e construção de uma aplicação web de scorecard, do protótipo à produção."
+          ]
+        },
+        {
+          "type": "job",
+          "company": "Venturus",
+          "title": "Engenheiro DevOps",
+          "dates": "01/2019 – 12/2024",
+          "intro": "Modernização de CI/CD e infraestrutura de um portfólio crescente de produtos do cliente; depois, líder do chapter de infraestrutura.",
+          "bullets": [
+            "**Modernização:** migração de monólitos com deploy manual para microsserviços em Kubernetes de alta disponibilidade, com CI/CD multiambiente e testes automatizados.",
+            "**Alta disponibilidade:** projeto e operação de clusters Kubernetes HA, upgrades sem downtime e replicação de bancos de dados.",
+            "**Troubleshooting:** análise de causa raiz de problemas de health checks, memória, restauração de backups e rede entre serviços e clusters.",
+            "**Migrações de plataforma:** migração de aplicações para Kubernetes gerenciado e AWS, com ambientes de CI/CD, UAT e produção criados do zero.",
+            "**Segurança de banco e DR:** migrações de schema transacionais, rollback automatizado e desenho de recuperação de desastres.",
+            "**AWS e hardening:** infraestrutura como código na AWS, centralização de logs, hardening de containers, renovação de certificados e runbooks operacionais."
+          ]
+        },
+        {
+          "type": "job",
+          "company": "Venturus",
+          "title": "Líder de QA Sênior",
+          "dates": "03/2013 – 01/2019",
+          "intro": "Liderou times de QA de até 3 analistas em aplicações web Java, migrando de testes manuais para testes de aceitação automatizados (Selenium, Cypress); assumiu a infraestrutura e os ambientes dos projetos."
+        },
+        {
+          "type": "job",
+          "company": "Avaya",
+          "title": "Analista de Suporte Sênior",
+          "dates": "01/2012 – 03/2013",
+          "intro": "Suporte follow-the-sun para soluções de conferência e contact center: mitigação de emergências, war rooms com toda a equipe mobilizada, troubleshooting remoto, profiling, postmortems e RCAs."
+        },
+        {
+          "type": "job",
+          "company": "Venturus",
+          "title": "Engenheiro de Telecomunicações Sênior (Design Maintenance)",
+          "dates": "01/2005 – 01/2012",
+          "intro": "Suporte de 3º nível para o software das centrais Ericsson AXE (análise de falhas, correções, verificação); líder de equipe e especialista no subsistema de roteamento."
+        },
+        {
+          "type": "job",
+          "company": "Ericsson",
+          "title": "Engenheiro de Telecomunicações (Desenvolvimento de Software / Design Maintenance)",
+          "dates": "03/2000 – 12/2004",
+          "intro": "Desenvolveu funcionalidades de gerência de elementos de rede para centrais AXE 10 (PLEX, UNIX AIX) e depois atuou na manutenção de 3º nível da área de tarifação."
+        }
+      ]
+    },
+    {
+      "title": "Formação",
+      "items": [
+        {
+          "type": "text",
+          "text": "Bacharelado em Engenharia Elétrica – Universidade Estadual Paulista (UNESP) – 1999"
+        },
+        {
+          "type": "text",
+          "text": "Especialização em Administração de Redes e Sistemas – Universidade Estadual de Campinas (UNICAMP) – 2004"
+        },
+        {
+          "type": "text",
+          "text": "Especialização em Engenharia de Software – Universidade Estadual de Campinas (UNICAMP) – 2002"
+        }
+      ]
+    }
+  ],
+  "lang": "pt-BR"
+}
