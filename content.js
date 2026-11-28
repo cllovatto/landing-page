@@ -30,7 +30,7 @@ window.CV = {
     "items": [
      {
       "type": "bullet",
-      "text": "**Programming Languages:** Bash, Python"
+      "text": "**Programming Languages:** Bash"
      },
      {
       "type": "bullet",
@@ -38,7 +38,7 @@ window.CV = {
      },
      {
       "type": "bullet",
-      "text": "**Cloud & DevOps:** Kubernetes (HA multi-cluster, Rancher, Longhorn, Kustomize overlays, RBAC, quotas, priority classes), Docker (multi-stage, multi-arch, non-root), Docker Compose, AWS (EC2, EKS, ECS, ECR, S3, Lambda, CloudWatch, KMS, Parameter Store), Terraform, Ansible, GitLab CI, Jenkins, ArgoCD, SonarQube, Artifactory"
+      "text": "**Cloud & DevOps:** Kubernetes (HA multi-cluster, Rancher, Longhorn, Kustomize overlays, RBAC, quotas, priority classes), Docker (multi-stage, multi-arch, non-root), Docker Compose, AWS (EC2, EKS, ECS, ECR, S3, Lambda, CloudWatch, KMS, Parameter Store), Terraform, Ansible, GitLab CI, Jenkins, SonarQube, Artifactory"
      },
      {
       "type": "bullet",
@@ -46,7 +46,7 @@ window.CV = {
      },
      {
       "type": "bullet",
-      "text": "**Data:** PostgreSQL, MySQL/InnoDB, MongoDB (replica sets), Redis, CockroachDB, graph databases; schema migrations with rollback, backup/restore and DR automation"
+      "text": "**Data:** PostgreSQL, MySQL/InnoDB, Redis, CockroachDB, graph databases; schema migrations with rollback, backup/restore and DR automation"
      },
      {
       "type": "bullet",
@@ -173,7 +173,7 @@ window.CV = {
     "items": [
      {
       "type": "bullet",
-      "text": "**Linguagens:** Bash, Python"
+      "text": "**Linguagens:** Bash"
      },
      {
       "type": "bullet",
@@ -181,7 +181,7 @@ window.CV = {
      },
      {
       "type": "bullet",
-      "text": "**Cloud e DevOps:** Kubernetes (HA multi-cluster, Rancher, Longhorn, overlays Kustomize, RBAC, quotas, priority classes), Docker (multi-stage, multi-arch, non-root), Docker Compose, AWS (EC2, EKS, ECS, ECR, S3, Lambda, CloudWatch, KMS, Parameter Store), Terraform, Ansible, GitLab CI, Jenkins, ArgoCD, SonarQube, Artifactory"
+      "text": "**Cloud e DevOps:** Kubernetes (HA multi-cluster, Rancher, Longhorn, overlays Kustomize, RBAC, quotas, priority classes), Docker (multi-stage, multi-arch, non-root), Docker Compose, AWS (EC2, EKS, ECS, ECR, S3, Lambda, CloudWatch, KMS, Parameter Store), Terraform, Ansible, GitLab CI, Jenkins, SonarQube, Artifactory"
      },
      {
       "type": "bullet",
@@ -189,7 +189,7 @@ window.CV = {
      },
      {
       "type": "bullet",
-      "text": "**Dados:** PostgreSQL, MySQL/InnoDB, MongoDB (replica sets), Redis, CockroachDB, bancos de grafos; migrações de schema com rollback, backup/restore e automação de DR"
+      "text": "**Dados:** PostgreSQL, MySQL/InnoDB, Redis, CockroachDB, bancos de grafos; migrações de schema com rollback, backup/restore e automação de DR"
      },
      {
       "type": "bullet",
