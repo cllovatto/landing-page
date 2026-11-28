@@ -1,0 +1,78 @@
+# Rebuilds content.js and the CV PDFs when their sources change, and commits
+# them back to main so the static host (Cloudflare Pages) serves fresh files.
+name: Build CV
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "cv.html"
+      - "cv.css"
+      - "cv.js"
+      - "config.js"
+      - "scripts/**"
+      - ".github/workflows/build-cv.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A newer push supersedes a running build
+concurrency:
+  group: build-cv
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The CV asks for the system font (San Francisco on a Mac). Linux has no
+      # close match, so install Inter, which cv.css falls back to; its metrics
+      # keep both CVs at two pages.
+      - name: Install Inter
+        run: |
+          curl -fsSL -o /tmp/inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          mkdir -p ~/.local/share/fonts
+          unzip -o -j /tmp/inter.zip InterVariable.ttf InterVariable-Italic.ttf -d ~/.local/share/fonts
+          fc-cache -f
+          fc-list | grep -qi "inter" || { echo "Inter did not install"; exit 1; }
+
+      # Ubuntu 24.04 blocks the unprivileged user namespaces Chrome's sandbox uses
+      - name: Allow Chrome sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
+      - name: Build content.js and PDFs
+        run: |
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          test -n "$CHROME" || { echo "Chrome is not installed on this runner"; exit 1; }
+          export CHROME
+          python3 scripts/build-content.py
+          node scripts/build-cv.mjs
+
+      - name: Check page counts
+        run: |
+          for f in assets/cv/*.pdf; do
+            pages=$(node -e 'const s=require("fs").readFileSync(process.argv[1],"latin1");console.log((s.match(/\/Type\s*\/Page(?!s)/g)||[]).length)' "$f")
+            echo "$f: $pages pages"
+            if [ "$pages" -gt 2 ]; then echo "::error file=$f::CV runs to $pages pages (expected 2)"; exit 1; fi
+          done
+
+      # Pushes made with GITHUB_TOKEN don't trigger workflows, so this can't loop.
+      # No [skip ci] in the message: Cloudflare Pages would skip the deploy too.
+      - name: Commit rebuilt files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content.js assets/cv
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "Rebuild CV PDFs from ${GITHUB_SHA::7}"
+          git pull --rebase origin main
+          git push origin HEAD:main

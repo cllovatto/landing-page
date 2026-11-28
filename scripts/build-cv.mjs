@@ -20,9 +20,19 @@ const chromePath =
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     "/Applications/Chromium.app/Contents/MacOS/Chromium",
     "/usr/bin/google-chrome",
+    "/usr/bin/google-chrome-stable",
     "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
   ].find(existsSync);
-if (!chromePath) throw new Error("Chrome not found; set CHROME=/path/to/chrome");
+if (!chromePath) {
+  // Hosted builds (e.g. Cloudflare Pages) have no browser. The PDFs are committed,
+  // so keep them rather than failing the deploy; locally a missing Chrome is an error.
+  if (process.env.CI) {
+    console.warn("build-cv: Chrome not found in CI; keeping the committed PDFs in assets/cv/.");
+    process.exit(0);
+  }
+  throw new Error("Chrome not found; set CHROME=/path/to/chrome");
+}
 
 const profile = mkdtempSync(join(tmpdir(), "build-cv-"));
 const chrome = spawn(chromePath, ["--headless=new", "--disable-gpu", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });

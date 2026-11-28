@@ -8,7 +8,9 @@
   --accent: #2a78d6;
   --accent-ink: #1c5cab;
   --desk: #e9e8e3;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* BlinkMacSystemFont is San Francisco in Chrome on a Mac; the GitHub Action (Linux)
+     installs Inter instead, which keeps the same two-page fit. */
+  --font: BlinkMacSystemFont, -apple-system, "Inter Variable", Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 @page {

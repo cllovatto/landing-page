@@ -36,6 +36,8 @@ python3 scripts/build-content.py   # if data/*.json changed
 node scripts/build-cv.mjs          # needs Chrome; set CHROME=/path/to/chrome if it is elsewhere
 ```
 
+You don't have to run these before pushing: the **Build CV** GitHub Action (`.github/workflows/build-cv.yml`) runs both whenever `data/`, `cv.*`, `config.js` or `scripts/` change on `main`, fails if a CV grows past two pages, and commits the rebuilt `content.js` and PDFs back to `main`. Pull after it runs. It can also be started by hand from the Actions tab. The runner has no San Francisco, so its PDFs are set in Inter; local Mac builds stay in San Francisco. The site itself has no build step: Cloudflare Pages only needs to serve the repo as is.
+
 Preview the source at `cv.html?lang=en` or `cv.html?lang=pt`. The PDFs are tagged with a document outline, and the text layer reads in order for ATS parsers. Keep `position` off anything in the CV's flow: Chrome writes positioned elements to the PDF after the rest, which scrambles the reading order.
 
 ## Design notes
