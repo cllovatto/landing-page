@@ -67,23 +67,14 @@
           "type": "job",
           "company": "Venturus",
           "title": "Senior DevOps Engineer",
-          "dates": "01/2025 – Present",
-          "intro": "Infrastructure chapter lead for 15+ intranet web products (60+ repositories) of a large multinational client.",
+          "dates": "01/2019 – Present",
+          "intro": "Infrastructure chapter lead for 15+ intranet web products (60+ repositories) of a large multinational client, after leading CI/CD and infrastructure modernization for a growing portfolio of client products.",
           "bullets": [
             "**Reliability & performance:** elimination of recurring production errors and memory crashes; right-sizing resources from real usage.",
             "**Resilience & DR:** maintenance mode, edge protection, fallbacks and outage drills across environments.",
             "**Security:** continuous vulnerability remediation, automated SAST/SCA scanning, certificate rotation and hardened service authentication.",
             "**Release engineering:** standardized CI/CD pipeline composition, release tooling and end-to-end testing.",
-            "**Internal tooling:** design and build of a scorecard web app, from prototype to production."
-          ]
-        },
-        {
-          "type": "job",
-          "company": "Venturus",
-          "title": "DevOps Engineer",
-          "dates": "01/2019 – 12/2024",
-          "intro": "CI/CD and infrastructure modernization for a growing portfolio of client products; later infrastructure chapter lead.",
-          "bullets": [
+            "**Internal tooling:** design and build of a scorecard web app, from prototype to production.",
             "**Modernization:** migration of manually deployed monoliths to microservices on highly available Kubernetes, with multi-environment CI/CD and automated testing.",
             "**High availability:** design and operation of HA Kubernetes clusters, zero-downtime upgrades and database replication.",
             "**Troubleshooting:** root-cause analysis of health-check, memory, backup-restore and networking issues across services and clusters.",

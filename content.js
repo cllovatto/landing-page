@@ -69,23 +69,14 @@ window.CV = {
       "type": "job",
       "company": "Venturus",
       "title": "Senior DevOps Engineer",
-      "dates": "01/2025 – Present",
-      "intro": "Infrastructure chapter lead for 15+ intranet web products (60+ repositories) of a large multinational client.",
+      "dates": "01/2019 – Present",
+      "intro": "Infrastructure chapter lead for 15+ intranet web products (60+ repositories) of a large multinational client, after leading CI/CD and infrastructure modernization for a growing portfolio of client products.",
       "bullets": [
        "**Reliability & performance:** elimination of recurring production errors and memory crashes; right-sizing resources from real usage.",
        "**Resilience & DR:** maintenance mode, edge protection, fallbacks and outage drills across environments.",
        "**Security:** continuous vulnerability remediation, automated SAST/SCA scanning, certificate rotation and hardened service authentication.",
        "**Release engineering:** standardized CI/CD pipeline composition, release tooling and end-to-end testing.",
-       "**Internal tooling:** design and build of a scorecard web app, from prototype to production."
-      ]
-     },
-     {
-      "type": "job",
-      "company": "Venturus",
-      "title": "DevOps Engineer",
-      "dates": "01/2019 – 12/2024",
-      "intro": "CI/CD and infrastructure modernization for a growing portfolio of client products; later infrastructure chapter lead.",
-      "bullets": [
+       "**Internal tooling:** design and build of a scorecard web app, from prototype to production.",
        "**Modernization:** migration of manually deployed monoliths to microservices on highly available Kubernetes, with multi-environment CI/CD and automated testing.",
        "**High availability:** design and operation of HA Kubernetes clusters, zero-downtime upgrades and database replication.",
        "**Troubleshooting:** root-cause analysis of health-check, memory, backup-restore and networking issues across services and clusters.",
@@ -212,23 +203,14 @@ window.CV = {
       "type": "job",
       "company": "Venturus",
       "title": "Engenheiro DevOps Sênior",
-      "dates": "01/2025 – Atual",
-      "intro": "Líder do chapter de infraestrutura para mais de 15 produtos web de intranet (60+ repositórios) de um grande cliente multinacional.",
+      "dates": "01/2019 – Atual",
+      "intro": "Líder do chapter de infraestrutura para mais de 15 produtos web de intranet (60+ repositórios) de um grande cliente multinacional, depois de liderar a modernização de CI/CD e infraestrutura de um portfólio crescente de produtos do cliente.",
       "bullets": [
        "**Confiabilidade e performance:** eliminação de erros recorrentes de produção e de crashes de memória; dimensionamento de recursos pelo uso real.",
        "**Resiliência e DR:** modo de manutenção, proteção de borda, fallbacks e simulações de indisponibilidade entre ambientes.",
        "**Segurança:** remediação contínua de vulnerabilidades, varredura SAST/SCA automatizada, rotação de certificados e autenticação de serviços reforçada.",
        "**Engenharia de releases:** composição padronizada de pipelines de CI/CD, ferramentas de release e testes end-to-end.",
-       "**Ferramentas internas:** projeto e construção de uma aplicação web de scorecard, do protótipo à produção."
-      ]
-     },
-     {
-      "type": "job",
-      "company": "Venturus",
-      "title": "Engenheiro DevOps",
-      "dates": "01/2019 – 12/2024",
-      "intro": "Modernização de CI/CD e infraestrutura de um portfólio crescente de produtos do cliente; depois, líder do chapter de infraestrutura.",
-      "bullets": [
+       "**Ferramentas internas:** projeto e construção de uma aplicação web de scorecard, do protótipo à produção.",
        "**Modernização:** migração de monólitos com deploy manual para microsserviços em Kubernetes de alta disponibilidade, com CI/CD multiambiente e testes automatizados.",
        "**Alta disponibilidade:** projeto e operação de clusters Kubernetes HA, upgrades sem downtime e replicação de bancos de dados.",
        "**Troubleshooting:** análise de causa raiz de problemas de health checks, memória, restauração de backups e rede entre serviços e clusters.",
