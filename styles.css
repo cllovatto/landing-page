@@ -733,24 +733,8 @@ button, .btn, .chip { user-select: none; -webkit-user-select: none; }
 .edu-school { margin-top: 4px; color: var(--ink-2); font-size: 0.9375rem; }
 
 /* ==========================================================================
-   Contact + footer
+   Footer
    ========================================================================== */
-.contact {
-  margin-top: clamp(56px, 8vw, 96px);
-  padding: clamp(28px, 5vw, 48px);
-  border-radius: calc(var(--radius) + 6px);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-.contact h2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  font-weight: 640;
-}
-.contact p { margin-top: 10px; color: var(--ink-2); }
-.contact .hero-actions { margin-top: 24px; }
-
 .site-footer { padding-block: 40px calc(40px + env(safe-area-inset-bottom, 0px)); }
 .footer-inner {
   display: flex;
@@ -821,7 +805,6 @@ body, main { overflow-x: clip; }
   height: min(calc(100% + 96px), 1000px);
   pointer-events: none;
 }
-.lines--bottom { top: auto; bottom: -48px; }
 .lines path, .lines circle {
   fill: none;
   stroke: var(--accent);
@@ -908,9 +891,9 @@ body, main { overflow-x: clip; }
   .matrix[data-pending] .area { opacity: 1; }
   .jobs[data-pending] .job .job-card, .jobs[data-pending] .job .job-when { opacity: 1; transform: none; }
   .jobs[data-pending] .job::after { transform: none; }
-  .to-top, .lines, .site-header, .filters, .hero-actions, .contact .hero-actions, .skip-link { display: none !important; }
+  .to-top, .lines, .site-header, .filters, .hero-actions, .skip-link { display: none !important; }
   body { background: #fff; color: #000; }
-  .job-card, .area, .edu li, .contact { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  .job-card, .area, .edu li { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
   .hero [data-enter] { animation: none; }
   .job { break-inside: avoid; }
 }

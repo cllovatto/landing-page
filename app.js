@@ -14,7 +14,7 @@
       description:
         "Senior DevOps Engineer with 25+ years in software engineering: Kubernetes, CI/CD, cloud, security and reliability for enterprise web products.",
       skip: "Skip to content",
-      nav: { skills: "Skills", experience: "Experience", education: "Education", contact: "Contact" },
+      nav: { skills: "Skills", experience: "Experience", education: "Education" },
       role: "Senior DevOps Engineer",
       facts: {
         location: "Campinas/SP, Brazil",
@@ -46,10 +46,6 @@
         count: (n, total, plural) => `Showing ${n} of ${total} ${plural === "one" ? "skill" : "skills"}`,
       },
       education: { title: "Education" },
-      contact: {
-        title: "Let’s talk",
-        lede: "The quickest way to reach me is email, WhatsApp or LinkedIn.",
-      },
       footer: { top: "Back to top" },
       switchLang: "Switch to Portuguese (Brazil)",
       theme: { toLight: "Switch to light mode", toDark: "Switch to dark mode" },
@@ -60,7 +56,7 @@
       description:
         "Engenheiro DevOps Sênior com mais de 25 anos em engenharia de software: Kubernetes, CI/CD, cloud, segurança e confiabilidade para produtos web corporativos.",
       skip: "Pular para o conteúdo",
-      nav: { skills: "Habilidades", experience: "Experiência", education: "Formação", contact: "Contato" },
+      nav: { skills: "Habilidades", experience: "Experiência", education: "Formação" },
       role: "Engenheiro DevOps Sênior",
       facts: {
         location: "Campinas/SP, Brasil",
@@ -92,10 +88,6 @@
         count: (n, total, plural) => `Exibindo ${n} de ${total} ${plural === "one" ? "habilidade" : "habilidades"}`,
       },
       education: { title: "Formação" },
-      contact: {
-        title: "Vamos conversar",
-        lede: "O jeito mais rápido de falar comigo é por e-mail, WhatsApp ou LinkedIn.",
-      },
       footer: { top: "Voltar ao topo" },
       switchLang: "Mudar para inglês",
       theme: { toLight: "Mudar para o modo claro", toDark: "Mudar para o modo escuro" },
@@ -203,7 +195,7 @@
     return cv.sections.flatMap((s) => s.items).filter((i) => i.type === type);
   }
 
-  function emailActions(t, { primary = false, address = false } = {}) {
+  function emailActions(t) {
     if (!CONFIG.email) return [];
     const live = el("span", { class: "visually-hidden", "aria-live": "polite" });
     const copy = el("button", { type: "button", class: "btn" }, [
@@ -231,7 +223,7 @@
       timer = setTimeout(() => swap("copy", t.copyEmail), 1800);
     });
     return [
-      el("a", { class: primary ? "btn btn-primary" : "btn", href: `mailto:${CONFIG.email}` }, [icon("mail"), address ? CONFIG.email : t.emailMe]),
+      el("a", { class: "btn", href: `mailto:${CONFIG.email}` }, [icon("mail"), t.emailMe]),
       copy,
     ];
   }
@@ -262,6 +254,7 @@
       el("div", { class: "hero-actions", ...enter(220, 4) }, [
         el("a", { class: "btn btn-primary", href: CONFIG.cv[state.lang], download: "" }, [icon("download"), t.cv]),
         ...emailActions(t),
+        whatsappButton(t),
         el("a", { class: "btn", href: CONFIG.linkedin, target: "_blank", rel: "noopener" }, [t.linkedin, icon("external")]),
       ]),
       el("ul", { class: "facts", ...enter(260, null, "fade") }, [
@@ -552,28 +545,13 @@
     ]);
   }
 
-  function renderContact(t) {
-    return el("div", { class: "container" }, [
-      el("section", { class: "contact", id: "contact", "aria-labelledby": "contact-title" }, [
-        el("h2", { id: "contact-title", text: t.contact.title }),
-        el("p", { text: glue(t.contact.lede) }),
-        el("div", { class: "hero-actions" }, [
-          ...emailActions(t, { primary: true, address: true }),
-          CONFIG.phone &&
-            el(
-              "a",
-              {
-                class: "btn",
-                href: `https://wa.me/${CONFIG.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t.whatsappGreeting)}`,
-                target: "_blank",
-                rel: "noopener",
-              },
-              [icon("chat"), CONFIG.phone, el("span", { class: "btn-sub", text: t.whatsappOnly })]
-            ),
-          el("a", { class: CONFIG.email ? "btn" : "btn btn-primary", href: CONFIG.linkedin, target: "_blank", rel: "noopener" }, [t.linkedin, icon("external")]),
-          el("a", { class: "btn", href: CONFIG.cv[state.lang], download: "" }, [icon("download"), t.cv]),
-        ]),
-      ]),
+  function whatsappButton(t) {
+    if (!CONFIG.phone) return null;
+    const href = `https://wa.me/${CONFIG.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t.whatsappGreeting)}`;
+    return el("a", { class: "btn", href, target: "_blank", rel: "noopener" }, [
+      icon("chat"),
+      CONFIG.phone,
+      el("span", { class: "btn-sub", text: t.whatsappOnly }),
     ]);
   }
 
@@ -615,25 +593,15 @@
         ["path", "M-85 222 C 285 100 515 305 805 206 S 1250 92 1525 203", true, "c"],
       ],
     },
-    contact: {
-      fit: "slice",
-      edge: "bottom",
-      items: [
-        ["path", "M-60 300 C 240 160 480 420 760 280 S 1220 120 1500 260", false, ""],
-        ["path", "M-60 370 C 280 240 520 490 800 350 S 1240 200 1500 330", true, "b"],
-        ["circle", 180, 760, 200, true, "c"],
-      ],
-    },
   };
   const LINE_HOSTS = [
     ["hero", () => document.querySelector(".hero")],
     ["experience", () => document.getElementById("experience")],
     ["skills", () => document.getElementById("skills")],
     ["education", () => document.getElementById("education")],
-    ["contact", () => document.getElementById("contact")?.parentElement],
   ];
   // Text inside these sits on an opaque surface already: no hole needed
-  const OPAQUE = ".area, .job-card, .filters, .contact, .edu li, .btn, .visually-hidden";
+  const OPAQUE = ".area, .job-card, .filters, .edu li, .btn, .visually-hidden";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let drawings = [];
   let lineObserver = null;
@@ -644,9 +612,9 @@
     return node;
   }
 
-  function lineArt({ fit, edge, items }) {
+  function lineArt({ fit, items }) {
     const svg = svgNode("svg", {
-      class: `lines${edge ? ` lines--${edge}` : ""}`,
+      class: "lines",
       viewBox: "0 0 1440 900",
       preserveAspectRatio: fit === "none" ? "none" : "xMidYMid slice",
       "aria-hidden": "true",
@@ -785,8 +753,7 @@
       renderHero(cv, t),
       renderSkills(t),
       renderExperience(cv, t),
-      renderEducation(cv, t),
-      renderContact(t)
+      renderEducation(cv, t)
     );
 
     document.getElementById("footer").replaceChildren(
@@ -889,6 +856,38 @@
 
   const header = document.querySelector(".site-header");
   const toTop = document.getElementById("to-top");
+  /* Back to top in a fixed ~400ms, however long the page: the browser's own smooth
+     scroll takes longer the further down you are. Any wheel or touch takes over. */
+  toTop.addEventListener("click", (e) => {
+    e.preventDefault();
+    const from = window.scrollY;
+    const done = () => {
+      // Keyboard users land where Tab starts on the page, as the #top link would
+      if (e.detail === 0) document.querySelector(".skip-link")?.focus({ preventScroll: true });
+    };
+    if (reduceMotion.matches || from < 2) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return done();
+    }
+    const duration = 400;
+    const start = performance.now();
+    let cancelled = false;
+    const cancel = () => (cancelled = true);
+    const opts = { once: true, passive: true };
+    window.addEventListener("wheel", cancel, opts);
+    window.addEventListener("touchstart", cancel, opts);
+    const step = (now) => {
+      if (cancelled) return;
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 4); // ease-out: quick start, soft landing
+      window.scrollTo({ top: from * (1 - eased), behavior: "instant" });
+      if (p < 1) return requestAnimationFrame(step);
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+      done();
+    };
+    requestAnimationFrame(step);
+  });
   const syncScrolled = () => {
     header.toggleAttribute("data-scrolled", window.scrollY > 4);
     toTop.toggleAttribute("data-shown", window.scrollY > 4);
