@@ -72,7 +72,7 @@
       (window.SKILLS || []).map((area) =>
         el("div", "skill-row", [
           el("dt", "", area.title[lang]),
-          el("dd", "", area.skills.map(([en, , pt]) => (lang === "pt" && pt) || en).join(" · ")),
+          el("dd", "", area.skills.map(([en, , pt]) => (lang === "pt" && pt) || en).join("\u00A0· ")),
         ])
       )
     );

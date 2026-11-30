@@ -50,7 +50,7 @@
             "**Resilience & DR:** maintenance mode, edge protection, fallbacks and outage drills across environments.",
             "**Security:** continuous vulnerability remediation, automated SAST/SCA scanning, certificate rotation and hardened service authentication.",
             "**Release engineering:** standardized CI/CD pipeline composition, release tooling and end-to-end testing.",
-            "**Internal tooling:** design and build of a scorecard web app, from prototype to production.",
+            "**Internal tooling:** design and build of a scorecard web app, from prototype to production; shared Claude Code skills for the team; disaster recovery runbook automation.",
             "**Modernization:** migration of manually deployed monoliths to microservices on highly available Kubernetes, with multi-environment CI/CD and automated testing.",
             "**High availability:** design and operation of HA Kubernetes clusters, zero-downtime upgrades and database replication.",
             "**Troubleshooting:** root-cause analysis of health-check, memory, backup-restore and networking issues across services and clusters.",

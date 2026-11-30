@@ -50,7 +50,7 @@
             "**Resiliência e DR:** modo de manutenção, proteção de borda, fallbacks e simulações de indisponibilidade entre ambientes.",
             "**Segurança:** remediação contínua de vulnerabilidades, varredura SAST/SCA automatizada, rotação de certificados e autenticação de serviços reforçada.",
             "**Engenharia de releases:** composição padronizada de pipelines de CI/CD, ferramentas de release e testes end-to-end.",
-            "**Ferramentas internas:** projeto e construção de uma aplicação web de scorecard, do protótipo à produção.",
+            "**Ferramentas internas:** projeto e construção de uma aplicação web de scorecard, do protótipo à produção; skills do Claude Code compartilhadas pelo time; automação dos runbooks de recuperação de desastres.",
             "**Modernização:** migração de monólitos com deploy manual para microsserviços em Kubernetes de alta disponibilidade, com CI/CD multiambiente e testes automatizados.",
             "**Alta disponibilidade:** projeto e operação de clusters Kubernetes HA, upgrades sem downtime e replicação de bancos de dados.",
             "**Troubleshooting:** análise de causa raiz de problemas de health checks, memória, restauração de backups e rede entre serviços e clusters.",
