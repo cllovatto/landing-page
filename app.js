@@ -22,7 +22,6 @@
         languages: "English (C1/C2) · Portuguese (native)",
       },
       cv: "Download resume",
-      cvBoth: { en: "CV · English (PDF)", pt: "CV · Portuguese (PDF)" },
       emailMe: "Email me",
       copyEmail: "Copy email",
       copied: "Copied",
@@ -47,7 +46,7 @@
       education: { title: "Education" },
       contact: {
         title: "Let’s talk",
-        lede: "The quickest way to reach me is email or LinkedIn. My full CV is available in English and Portuguese.",
+        lede: "The quickest way to reach me is email or LinkedIn.",
       },
       footer: { top: "Back to top" },
       switchLang: "Switch to Portuguese (Brazil)",
@@ -67,7 +66,6 @@
         languages: "Inglês (C1/C2) · Português (nativo)",
       },
       cv: "Baixar CV",
-      cvBoth: { en: "CV · Inglês (PDF)", pt: "CV · Português (PDF)" },
       emailMe: "Enviar e-mail",
       copyEmail: "Copiar e-mail",
       copied: "Copiado",
@@ -92,7 +90,7 @@
       education: { title: "Formação" },
       contact: {
         title: "Vamos conversar",
-        lede: "O jeito mais rápido de falar comigo é por e-mail ou LinkedIn. O CV completo está disponível em inglês e português.",
+        lede: "O jeito mais rápido de falar comigo é por e-mail ou LinkedIn.",
       },
       footer: { top: "Voltar ao topo" },
       switchLang: "Mudar para inglês",
@@ -557,8 +555,7 @@
         el("div", { class: "hero-actions" }, [
           ...emailActions(t, { primary: true, address: true }),
           el("a", { class: CONFIG.email ? "btn" : "btn btn-primary", href: CONFIG.linkedin, target: "_blank", rel: "noopener" }, [t.linkedin, icon("external")]),
-          el("a", { class: "btn", href: CONFIG.cv.en, download: "", hreflang: "en" }, [icon("download"), t.cvBoth.en]),
-          el("a", { class: "btn", href: CONFIG.cv.pt, download: "", hreflang: "pt-BR" }, [icon("download"), t.cvBoth.pt]),
+          el("a", { class: "btn", href: CONFIG.cv[state.lang], download: "" }, [icon("download"), t.cv]),
         ]),
       ]),
     ]);

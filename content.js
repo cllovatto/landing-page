@@ -10,6 +10,10 @@ window.CV = {
    ],
    "links": [
     [
+     "Website",
+     "https://clayton.lovatto.dev"
+    ],
+    [
      "LinkedIn",
      "https://www.linkedin.com/in/clayton-lovatto-a5379511"
     ]
@@ -143,6 +147,10 @@ window.CV = {
     "Idiomas: Inglês (nível C1/C2), Português (nativo)"
    ],
    "links": [
+    [
+     "Website",
+     "https://clayton.lovatto.dev"
+    ],
     [
      "LinkedIn",
      "https://www.linkedin.com/in/clayton-lovatto-a5379511"
