@@ -64,14 +64,17 @@
     ]);
   }
 
-  function skills(items) {
+  /** One row per skills-matrix area (skills.js, shared with the site), strongest first */
+  function skills() {
     return el(
       "dl",
       "skills",
-      items.map((i) => {
-        const m = i.text.match(/^\*\*(.+?):?\*\*:?\s*(.*)$/);
-        return el("div", "skill-row", [el("dt", "", m ? m[1].replace(/:$/, "") : ""), el("dd", "", m ? m[2] : i.text)]);
-      })
+      (window.SKILLS || []).map((area) =>
+        el("div", "skill-row", [
+          el("dt", "", area.title[lang]),
+          el("dd", "", area.skills.map(([en, , pt]) => (lang === "pt" && pt) || en).join(" · ")),
+        ])
+      )
     );
   }
 
@@ -99,7 +102,7 @@
     const types = new Set(s.items.map((i) => i.type));
     let body;
     if (types.has("job")) body = s.items.map(job);
-    else if (types.has("bullet")) body = skills(s.items);
+    else if (types.has("skills")) body = skills();
     else if (s.items.every((i) => / – \d{4}$/.test(i.text))) body = education(s.items);
     else body = s.items.map((i) => el("p", "summary", rich(i.text)));
     return el("section", "", [el("h2", "", s.title), body]);

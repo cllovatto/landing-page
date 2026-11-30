@@ -15,7 +15,7 @@ The header's two round buttons switch language and theme (after PRS: the code or
 | Email, photo path, LinkedIn, CV files | `config.js` (shared by the site and the CV) |
 | Interface copy (both languages), stats tiles | `UI` in `app.js` |
 | CV content (summary, experience, education) | `data/cv-en.json`, `data/cv-pt.json`, then run the scripts below |
-| Skills matrix (areas, levels 1–2 = surface knowledge / working knowledge) | `skills.js` |
+| Skills matrix (areas, levels 1–2 = surface knowledge / working knowledge); also the CV's skills section | `skills.js` |
 | Headshot | a square image at `assets/photo.jpg`, metadata stripped (the initials show if it is missing) |
 | Background line art | `LINE_ART` in `app.js` |
 
@@ -29,14 +29,14 @@ The CV never names the client; keep it that way in any copy added to the page.
 
 ## CV PDFs
 
-`assets/cv/Clayton-Lovatto-Resume.pdf` (English) and `assets/cv/Clayton-Lovatto-CV.pdf` (Portuguese) are printed from `cv.html` (same data, A4, no company template). After changing the CV JSON or `config.js`:
+`assets/cv/Clayton-Lovatto-Resume.pdf` (English) and `assets/cv/Clayton-Lovatto-CV.pdf` (Portuguese) are printed from `cv.html` (same data, A4, no company template). The CV's skills section is built from `skills.js`, so it always matches the page's skills matrix. After changing the CV JSON, `skills.js` or `config.js`:
 
 ```sh
 python3 scripts/build-content.py   # if data/*.json changed
 node scripts/build-cv.mjs          # needs Chrome; set CHROME=/path/to/chrome if it is elsewhere
 ```
 
-You don't have to run these before pushing: the **Build CV** GitHub Action (`.github/workflows/build-cv.yml`) runs both whenever `data/`, `cv.*`, `config.js` or `scripts/` change on `main`, fails if a CV grows past two pages, and commits the rebuilt `content.js` and PDFs back to `main`. Pull after it runs. It can also be started by hand from the Actions tab. The runner has no San Francisco, so its PDFs are set in Inter; local Mac builds stay in San Francisco. The site itself has no build step: Cloudflare Pages only needs to serve the repo as is.
+You don't have to run these before pushing: the **Build CV** GitHub Action (`.github/workflows/build-cv.yml`) runs both whenever `data/`, `cv.*`, `config.js`, `skills.js` or `scripts/` change on `main`, fails if a CV grows past two pages, and commits the rebuilt `content.js` and PDFs back to `main`. Pull after it runs. It can also be started by hand from the Actions tab. The runner has no San Francisco, so its PDFs are set in Inter; local Mac builds stay in San Francisco. The site itself has no build step: Cloudflare Pages only needs to serve the repo as is.
 
 Preview the source at `cv.html?lang=en` or `cv.html?lang=pt`. The PDFs are tagged with a document outline, and the text layer reads in order for ATS parsers. Keep `position` off anything in the CV's flow: Chrome writes positioned elements to the PDF after the rest, which scrambles the reading order.
 

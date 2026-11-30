@@ -6,7 +6,7 @@ window.CV = {
    "lines": [
     "Job title: Senior DevOps Engineer",
     "Location: Campinas/SP, Brazil | Work Preference: Remote / Hybrid",
-    "Languages: English (C1/C2 level), Portuguese (Native)"
+    "Languages: English (C1/C2), Portuguese (native)"
    ],
    "links": [
     [
@@ -33,36 +33,8 @@ window.CV = {
     "title": "Technical Skills",
     "items": [
      {
-      "type": "bullet",
-      "text": "**Programming Languages:** Bash"
-     },
-     {
-      "type": "bullet",
-      "text": "**Frameworks & Libraries:** Lit Web Components, React/Vite builds, Cypress, Playwright, Selenium, bun:test, Vitest, HappyDOM, Postman"
-     },
-     {
-      "type": "bullet",
-      "text": "**Cloud & DevOps:** Kubernetes (HA multi-cluster, Rancher, Longhorn, Kustomize overlays, RBAC, quotas, priority classes), Docker (multi-stage, multi-arch, non-root), Docker Compose, AWS (EC2, EKS, ECS, ECR, S3, Lambda, CloudWatch, KMS, Parameter Store), Terraform, Ansible, GitLab CI, Jenkins, SonarQube, Artifactory"
-     },
-     {
-      "type": "bullet",
-      "text": "**Reliability & Observability:** Splunk, Grafana alerting, ELK/Filebeat, structured logging, health/readiness/liveness/startup probes, rolling upgrades, heap profiling, incident response, postmortems/RCA"
-     },
-     {
-      "type": "bullet",
-      "text": "**Data:** PostgreSQL, MySQL/InnoDB, Redis, CockroachDB, graph databases; schema migrations with rollback, backup/restore and DR automation"
-     },
-     {
-      "type": "bullet",
-      "text": "**Security & Networking:** TLS/mTLS and certificate automation, workload identity, OIDC/OAuth 2.0, SSO proxies, nginx, ingress controllers, DNS, edge proxies/WAF, CSP and security headers, secrets vaults, SAST/SCA scanning, CVE and supply-chain remediation, container hardening"
-     },
-     {
-      "type": "bullet",
-      "text": "**AI & Agentic Tooling:** Claude Code (skills, plugins, hooks, subagents) for infrastructure, troubleshooting, CVE sweeps, PR reviews and app development; MCP servers (issue tracker, CI/CD, logs, browser); context engineering with human-in-the-loop; authored the team's Claude Code plugin (open-pr, review-pr, validate-pr) and Roo Code modes; LLM release notes; AI text-to-speech"
-     },
-     {
-      "type": "bullet",
-      "text": "**Practices:** SRE, CI/CD, Infrastructure as Code, testing pyramid, code review, Agile/Kanban, runbooks and technical documentation, mentoring"
+      "type": "skills",
+      "source": "skills.js"
      }
     ]
    },
@@ -144,7 +116,7 @@ window.CV = {
    "lines": [
     "Cargo: Engenheiro DevOps Sênior",
     "Localização: Campinas/SP, Brasil | Disponibilidade: Remoto / Híbrido",
-    "Idiomas: Inglês (nível C1/C2), Português (nativo)"
+    "Idiomas: Inglês (C1/C2), Português (nativo)"
    ],
    "links": [
     [
@@ -171,36 +143,8 @@ window.CV = {
     "title": "Principais Habilidades",
     "items": [
      {
-      "type": "bullet",
-      "text": "**Linguagens:** Bash"
-     },
-     {
-      "type": "bullet",
-      "text": "**Frameworks e Bibliotecas:** Lit Web Components, builds React/Vite, Cypress, Playwright, Selenium, bun:test, Vitest, HappyDOM, Postman"
-     },
-     {
-      "type": "bullet",
-      "text": "**Cloud e DevOps:** Kubernetes (HA multi-cluster, Rancher, Longhorn, overlays Kustomize, RBAC, quotas, priority classes), Docker (multi-stage, multi-arch, non-root), Docker Compose, AWS (EC2, EKS, ECS, ECR, S3, Lambda, CloudWatch, KMS, Parameter Store), Terraform, Ansible, GitLab CI, Jenkins, SonarQube, Artifactory"
-     },
-     {
-      "type": "bullet",
-      "text": "**Confiabilidade e Observabilidade:** Splunk, alertas no Grafana, ELK/Filebeat, logs estruturados, probes de health/readiness/liveness/startup, rolling upgrades, heap profiling, resposta a incidentes, postmortems/RCA"
-     },
-     {
-      "type": "bullet",
-      "text": "**Dados:** PostgreSQL, MySQL/InnoDB, Redis, CockroachDB, bancos de grafos; migrações de schema com rollback, backup/restore e automação de DR"
-     },
-     {
-      "type": "bullet",
-      "text": "**Segurança e Redes:** TLS/mTLS e automação de certificados, workload identity, OIDC/OAuth 2.0, proxies de SSO, nginx, ingress controllers, DNS, edge proxies/WAF, CSP e security headers, cofres de segredos, varredura SAST/SCA, correção de CVEs e de ataques à cadeia de suprimentos, hardening de containers"
-     },
-     {
-      "type": "bullet",
-      "text": "**IA e Ferramentas Agênticas:** Claude Code (skills, plugins, hooks, subagents) para infraestrutura, troubleshooting, correção de CVEs em massa, revisão de PRs e desenvolvimento; servidores MCP (issue tracker, CI/CD, logs, navegador); context engineering com human-in-the-loop; autor do plugin de Claude Code do time (open-pr, review-pr, validate-pr) e de modos do Roo Code; release notes geradas por LLM; text-to-speech com IA"
-     },
-     {
-      "type": "bullet",
-      "text": "**Práticas:** SRE, CI/CD, Infraestrutura como Código, pirâmide de testes, code review, Agile/Kanban, runbooks e documentação técnica, mentoria"
+      "type": "skills",
+      "source": "skills.js"
      }
     ]
    },

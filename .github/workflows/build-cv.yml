@@ -11,6 +11,7 @@ on:
       - "cv.css"
       - "cv.js"
       - "config.js"
+      - "skills.js"
       - "scripts/**"
       - ".github/workflows/build-cv.yml"
   workflow_dispatch:
