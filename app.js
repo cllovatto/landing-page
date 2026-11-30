@@ -27,6 +27,8 @@
       copied: "Copied",
       copyFailed: "Press ⌘C / Ctrl+C",
       linkedin: "LinkedIn",
+      whatsappOnly: "(WhatsApp only)",
+      whatsappGreeting: "Hi Clayton, I found your page at clayton.lovatto.dev.",
       experience: {
         title: "Experience",
         present: "Present",
@@ -46,7 +48,7 @@
       education: { title: "Education" },
       contact: {
         title: "Let’s talk",
-        lede: "The quickest way to reach me is email or LinkedIn.",
+        lede: "The quickest way to reach me is email, WhatsApp or LinkedIn.",
       },
       footer: { top: "Back to top" },
       switchLang: "Switch to Portuguese (Brazil)",
@@ -71,6 +73,8 @@
       copied: "Copiado",
       copyFailed: "Use ⌘C / Ctrl+C",
       linkedin: "LinkedIn",
+      whatsappOnly: "(apenas WhatsApp)",
+      whatsappGreeting: "Olá, Clayton! Vi sua página clayton.lovatto.dev.",
       experience: {
         title: "Experiência",
         present: "Atual",
@@ -90,7 +94,7 @@
       education: { title: "Formação" },
       contact: {
         title: "Vamos conversar",
-        lede: "O jeito mais rápido de falar comigo é por e-mail ou LinkedIn.",
+        lede: "O jeito mais rápido de falar comigo é por e-mail, WhatsApp ou LinkedIn.",
       },
       footer: { top: "Voltar ao topo" },
       switchLang: "Mudar para inglês",
@@ -110,6 +114,7 @@
     pin: '<path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
     laptop: '<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.5 19h19"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
+    chat: '<path d="M12 20a8 8 0 1 0-6.9-4L4 20l4.1-1.1A8 8 0 0 0 12 20Z"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>',
   };
   const icon = (name) => {
@@ -554,6 +559,17 @@
         el("p", { text: glue(t.contact.lede) }),
         el("div", { class: "hero-actions" }, [
           ...emailActions(t, { primary: true, address: true }),
+          CONFIG.phone &&
+            el(
+              "a",
+              {
+                class: "btn",
+                href: `https://wa.me/${CONFIG.phone.replace(/\D/g, "")}?text=${encodeURIComponent(t.whatsappGreeting)}`,
+                target: "_blank",
+                rel: "noopener",
+              },
+              [icon("chat"), CONFIG.phone, el("span", { class: "btn-sub", text: t.whatsappOnly })]
+            ),
           el("a", { class: CONFIG.email ? "btn" : "btn btn-primary", href: CONFIG.linkedin, target: "_blank", rel: "noopener" }, [t.linkedin, icon("external")]),
           el("a", { class: "btn", href: CONFIG.cv[state.lang], download: "" }, [icon("download"), t.cv]),
         ]),

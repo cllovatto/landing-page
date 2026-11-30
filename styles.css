@@ -299,6 +299,9 @@ button, .btn, .chip { user-select: none; -webkit-user-select: none; }
   transition: transform 160ms var(--ease-out), background-color 150ms ease, box-shadow 150ms ease;
 }
 .btn:active { transform: scale(0.97); }
+.btn-sub { color: var(--ink-2); font-weight: 450; white-space: nowrap; }
+/* A button with a note (WhatsApp) may wrap the note under the number on narrow screens */
+.btn:has(.btn-sub) { flex-wrap: wrap; row-gap: 0; max-width: 100%; white-space: normal; padding-block: 8px; }
 .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
 .btn-primary {

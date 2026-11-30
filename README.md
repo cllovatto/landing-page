@@ -12,7 +12,7 @@ The header's two round buttons switch language and theme (after PRS: the code or
 
 | What | Where |
 | --- | --- |
-| Email, photo path, LinkedIn, CV files | `config.js` (shared by the site and the CV) |
+| Email, phone (WhatsApp), photo path, LinkedIn, CV files | `config.js` (shared by the site and the CV) |
 | Interface copy (both languages), stats tiles | `UI` in `app.js` |
 | CV content (summary, experience, education) | `data/cv-en.json`, `data/cv-pt.json`, then run the scripts below |
 | Skills matrix (areas, levels 1–2 = surface knowledge / working knowledge); also the CV's skills section | `skills.js` |

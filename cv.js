@@ -4,8 +4,8 @@
 
   const lang = new URLSearchParams(location.search).get("lang") === "pt" ? "pt" : "en";
   const L = {
-    en: { htmlLang: "en", locale: "en-US", title: "Clayton Lovatto — CV" },
-    pt: { htmlLang: "pt-BR", locale: "pt-BR", title: "Clayton Lovatto — Currículo" },
+    en: { htmlLang: "en", locale: "en-US", title: "Clayton Lovatto — CV", whatsappOnly: "WhatsApp only" },
+    pt: { htmlLang: "pt-BR", locale: "pt-BR", title: "Clayton Lovatto — Currículo", whatsappOnly: "apenas WhatsApp" },
   }[lang];
   const cv = window.CV[lang];
   const site = window.SITE || {};
@@ -42,14 +42,18 @@
   function header() {
     const [roleLine, ...rest] = cv.header.lines;
     const meta = rest.flatMap((line) => line.split(" | ")).map(unlabel);
-    const links = [];
-    if (site.email) links.push(link(`mailto:${site.email}`, site.email));
-    for (const [, url] of cv.header.links) links.push(link(url, url.replace(/^https?:\/\/(www\.)?/, "")));
+    // Two link lines: how to reach me (email, WhatsApp), then where to read more (site, LinkedIn)
+    const reach = [];
+    if (site.email) reach.push(link(`mailto:${site.email}`, site.email));
+    if (site.phone) reach.push(link(`https://wa.me/${site.phone.replace(/\D/g, "")}`, `${site.phone} (${L.whatsappOnly})`));
+    const web = cv.header.links.map(([, url]) => link(url, url.replace(/^https?:\/\/(www\.)?/, "")));
+    const linkLine = (items) => items.length && el("ul", "meta links", items.map((a) => el("li", "", a)));
     return el("header", "head", [
       el("h1", "name", cv.header.name),
       el("p", "role", unlabel(roleLine)),
       el("ul", "meta", meta.map((m) => el("li", "", m))),
-      links.length && el("ul", "meta links", links.map((a) => el("li", "", a))),
+      linkLine(reach),
+      linkLine(web),
     ]);
   }
 
